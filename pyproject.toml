@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lynxteds"
-description = "TEDS and TEDS-S for table recognition: the official scores to the last bit, 78 to 724 times faster"
-readme = "README.md"
+description = "TEDS and TEDS-S for table recognition: the same scores as the official code, 78 to 724 times faster"
+readme = "PYPI.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

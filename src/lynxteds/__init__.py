@@ -17,7 +17,7 @@ from typing import Mapping, Sequence
 from .fast_teds import score_s, score_w
 
 __all__ = ["TEDS", "teds", "teds_s"]
-__version__ = "0.2.0.dev0"
+__version__ = "0.2.0"
 
 
 def teds(pred: str, true: str, ignore_nodes: Sequence[str] | None = None) -> float:
