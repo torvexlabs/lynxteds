@@ -1,0 +1,10 @@
+build/
+dist/
+wheelhouse/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyd
+*.so
+src/lynxteds/_kernel.c

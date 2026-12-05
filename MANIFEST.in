@@ -1,0 +1,7 @@
+include LICENSE NOTICE README.md CITATION.cff pyproject.toml setup.py
+include src/lynxteds/_kernel.pyx
+exclude src/lynxteds/_kernel.c
+include tests/official_teds.py tests/test_lynxteds.py
+global-exclude *.pyd *.so *.pyc
+prune build
+prune dist

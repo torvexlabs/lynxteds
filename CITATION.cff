@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use LynxTEDS, please cite it as below."
+title: "LynxTEDS"
+type: software
+abstract: "TEDS and TEDS-S for table recognition: the same scores as the official code, computed by a compiled tree edit distance."
+authors:
+  - family-names: "Sibisrinivas"
+    given-names: "B."
+    orcid: "https://orcid.org/0009-0007-9548-427X"
+version: "0.2.0"
+license: Apache-2.0
+doi: "10.5281/zenodo.24739230"
+repository-code: "https://github.com/torvexlabs/lynxteds"
+url: "https://pypi.org/project/lynxteds/"
+keywords:
+  - "teds"
+  - "table recognition"
+  - "table structure recognition"
+  - "tree edit distance"
+  - "evaluation"
+  - "metric"

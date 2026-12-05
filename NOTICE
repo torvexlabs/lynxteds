@@ -1,0 +1,8 @@
+LynxTEDS
+Copyright 2026 B. Sibisrinivas
+
+The scores are TEDS (Zhong, ShafieiBavani and Jimeno Yepes, "Image-based table recognition: data, model, and evaluation", ECCV 2020) as
+computed by IBM's reference code, PubTabNet's src/metric.py (https://github.com/ibm-aur-nlp/PubTabNet, IBM, Apache License 2.0): the
+same trees, tokens, rename rule and formula. LynxTEDS computes the same tree edit distance with a compiled Zhang-Shasha program.
+
+tests/official_teds.py is IBM's src/metric.py, with IBM's header kept; the changes are listed at the top of the file.
