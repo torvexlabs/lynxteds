@@ -4,22 +4,32 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lynxteds"
-description = "TEDS and TEDS-S for table recognition: the same scores as the official code, 78 to 724 times faster"
-readme = "PYPI.md"
+description = "Fast exact tree edit distance for Python: a drop-in for apted and zss, and TEDS / TEDS-S for table recognition with the scores of the official code"
+readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "B. Sibisrinivas" }]
-keywords = ["teds", "table recognition", "table structure recognition", "tree edit distance", "evaluation", "metric"]
+keywords = ["tree edit distance", "edit distance", "tree", "apted", "zss", "zhang-shasha", "syntax tree", "ast", "html",
+            "json", "teds", "teds-s", "pubtabnet", "omnidocbench", "table recognition", "table structure recognition",
+            "document ai", "ocr", "evaluation", "metric"]
 classifiers = [
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Cython",
+  "Topic :: Scientific/Engineering",
   "Topic :: Scientific/Engineering :: Image Recognition",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = ["numpy>=1.24", "rapidfuzz>=3.0", "lxml>=4.9"]
 dynamic = ["version"]
 
 [project.optional-dependencies]
-test = ["pytest", "apted", "distance"]
+test = ["pytest", "apted", "distance", "zss"]
 
 [project.scripts]
 lynxteds = "lynxteds.cli:main"
@@ -42,5 +52,5 @@ lynxteds = ["*.c", "*.pyx"]                                     # the wheel carr
 [tool.cibuildwheel]                                             # the wheels built on GitHub's machines (.github/workflows/wheels.yml)
 build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
 skip = "*-musllinux_* *-win32 *-manylinux_i686"
-test-requires = ["pytest", "apted", "distance"]
-test-command = "pytest {project}/tests -q"                      # every wheel is tested against IBM's code before it is kept
+test-requires = ["pytest", "apted", "distance", "zss"]
+test-command = "pytest {project}/tests -q"                      # every wheel is tested against IBM's code, apted and zss before it is kept

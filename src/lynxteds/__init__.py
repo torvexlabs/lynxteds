@@ -1,4 +1,12 @@
-"""LynxTEDS: TEDS and TEDS-S, the same scores as the official code, compiled.
+"""LynxTEDS: a compiled, exact tree edit distance. General trees, stand-ins for `apted` and `zss`, and TEDS / TEDS-S with
+the scores of the official code.
+
+    from lynxteds import tree_distance, tree_mapping
+    tree_distance(a, b)                 # any two ordered, labelled trees; own costs as keyword arguments
+    tree_mapping(a, b)                  # which node became which
+
+    from lynxteds.apted import APTED, Config        # instead of: from apted import APTED, Config
+    from lynxteds import zss                        # instead of: import zss
 
     from lynxteds import teds, teds_s
     teds(pred_html, true_html)          # structure and cell text, 0..1
@@ -15,9 +23,10 @@ from __future__ import annotations
 from typing import Mapping, Sequence
 
 from .fast_teds import score_s, score_w
+from .trees import tree_distance, tree_mapping
 
-__all__ = ["TEDS", "teds", "teds_s"]
-__version__ = "0.2.0"
+__all__ = ["TEDS", "teds", "teds_s", "tree_distance", "tree_mapping"]
+__version__ = "0.3.0"
 
 
 def teds(pred: str, true: str, ignore_nodes: Sequence[str] | None = None) -> float:

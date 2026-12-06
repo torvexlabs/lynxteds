@@ -115,3 +115,85 @@ def distance_w(const int64_t[::1] lab1, const int64_t[::1] l1, const int64_t[::1
                                 d = e
                             fd[x, y] = d
     return float(td[n1 - 1, n2 - 1])
+
+
+def forest_c(Py_ssize_t i, Py_ssize_t j, const int64_t[::1] l1, const int64_t[::1] l2,
+             const double[::1] dele, const double[::1] ins, const double[:, ::1] ren, const double[:, ::1] td,
+             double[:, ::1] fd):
+    """the forest distances of the subtrees rooted at node i of the first tree and node j of the second, into fd
+    (fd[x, y] = the first x nodes of one against the first y nodes of the other, in post-order). td is the table
+    distance_c filled. The same additions, in the same order, as distance_c: the list of matched nodes is walked back on it."""
+    cdef Py_ssize_t il = l1[i], jl = l2[j]
+    cdef Py_ssize_t m = i - il + 2, n = j - jl + 2
+    cdef Py_ssize_t x, y, px, py, lx
+    cdef double d, e
+    with nogil:
+        fd[0, 0] = 0.0
+        for x in range(1, m):
+            fd[x, 0] = fd[x - 1, 0] + dele[x + il - 1]
+        for y in range(1, n):
+            fd[0, y] = fd[0, y - 1] + ins[y + jl - 1]
+        for x in range(1, m):
+            px = x + il - 1
+            lx = l1[px]
+            for y in range(1, n):
+                py = y + jl - 1
+                d = fd[x - 1, y] + dele[px]
+                e = fd[x, y - 1] + ins[py]
+                if e < d:
+                    d = e
+                if lx == il and l2[py] == jl:
+                    e = fd[x - 1, y - 1] + ren[px, py]
+                else:
+                    e = fd[lx - il, l2[py] - jl] + td[px, py]
+                if e < d:
+                    d = e
+                fd[x, y] = d
+
+
+def distance_c(const int64_t[::1] l1, const int64_t[::1] kr1, const int64_t[::1] l2, const int64_t[::1] kr2,
+               const double[::1] dele, const double[::1] ins, const double[:, ::1] ren, double[:, ::1] td):
+    """the distance of two general trees with the caller's costs: dele[i] to delete node i of the first tree, ins[j] to insert
+    node j of the second, ren[i, j] to turn node i into node j. td (n1 x n2) is filled with the distance of every pair of
+    subtrees (the list of matched nodes is read back from it)."""
+    cdef Py_ssize_t n1 = l1.shape[0], n2 = l2.shape[0]
+    if n1 == 0 or n2 == 0:
+        raise ValueError("an empty tree")
+    cdef double[:, ::1] fd = np.zeros((n1 + 1, n2 + 1), np.float64)
+    cdef Py_ssize_t a, b, i, j, il, jl, m, n, x, y, px, py, lx
+    cdef double d, e
+    with nogil:
+        for a in range(kr1.shape[0]):
+            i = kr1[a]
+            il = l1[i]
+            m = i - il + 2
+            for b in range(kr2.shape[0]):
+                j = kr2[b]
+                jl = l2[j]
+                n = j - jl + 2
+                fd[0, 0] = 0.0
+                for x in range(1, m):
+                    fd[x, 0] = fd[x - 1, 0] + dele[x + il - 1]
+                for y in range(1, n):
+                    fd[0, y] = fd[0, y - 1] + ins[y + jl - 1]
+                for x in range(1, m):
+                    px = x + il - 1
+                    lx = l1[px]
+                    for y in range(1, n):
+                        py = y + jl - 1
+                        d = fd[x - 1, y] + dele[px]
+                        e = fd[x, y - 1] + ins[py]
+                        if e < d:
+                            d = e
+                        if lx == il and l2[py] == jl:
+                            e = fd[x - 1, y - 1] + ren[px, py]
+                            if e < d:
+                                d = e
+                            fd[x, y] = d
+                            td[px, py] = d
+                        else:
+                            e = fd[lx - il, l2[py] - jl] + td[px, py]
+                            if e < d:
+                                d = e
+                            fd[x, y] = d
+    return float(td[n1 - 1, n2 - 1])
