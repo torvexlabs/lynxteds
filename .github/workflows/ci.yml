@@ -1,0 +1,45 @@
+# Runs the test suite on every push to main and every pull request. The package is built from this source (nothing is
+# downloaded from PyPI, nothing is uploaded) and tested against IBM's code, apted and zss, on Linux, Windows and macOS with the
+# oldest and the newest Python supported. On Linux the suite runs a second time on the plain-Python kernel, the one used on a
+# platform without a wheel.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Build and install from this source
+        run: python -m pip install ".[test]"
+
+      - name: Tests, compiled kernel
+        run: python -m pytest tests -q
+
+      - name: Tests, plain-Python kernel
+        if: runner.os == 'Linux'
+        env:
+          LYNXTEDS_KERNEL: python
+        run: python -m pytest tests -q
