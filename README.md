@@ -132,7 +132,9 @@ Two things to keep in mind:
 
 - LynxTEDS scores the HTML it is given, as the official code does. A benchmark that normalises the HTML before TEDS
   (OmniDocBench, for example) should keep doing that before calling LynxTEDS.
-- `n_jobs` above 1 starts worker processes. On Windows and macOS, call it under `if __name__ == "__main__":`.
+- `n_jobs` is used only by `batch_evaluate` and `batch_evaluate_html`: above 1, they split the list over that many worker
+  processes (on Windows and macOS, call them under `if __name__ == "__main__":`). `evaluate()` and `scorer(...)` always run in
+  the calling process.
 
 ### Your own trees
 
